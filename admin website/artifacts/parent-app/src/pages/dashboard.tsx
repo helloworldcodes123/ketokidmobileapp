@@ -121,20 +121,24 @@ export default function DashboardPage() {
 
         <section className="grid grid-cols-2 gap-4 mb-10">
           <KpiCard
-            icon="grain" label="Carbs" color="secondary"
-            current={dailyProgress.carbsConsumed} target={dailyProgress.carbsTarget} unit="g"
+            icon="grid_view" label="Carbs" variant="highlighted"
+            iconColor="white" iconBg="bg-white/20"
+            value={dailyProgress.carbsConsumed} unit="g"
           />
           <KpiCard
-            icon="water_drop" label="Fat" color="primary"
-            current={dailyProgress.fatConsumed} target={dailyProgress.fatTarget} unit="g"
+            icon="water_drop" label="Fat" variant="neutral"
+            iconColor="text-green-600" iconBg="bg-green-100"
+            value={dailyProgress.fatConsumed} unit="g"
           />
           <KpiCard
-            icon="fitness_center" label="Protein" color="tertiary"
-            current={dailyProgress.proteinConsumed} target={dailyProgress.proteinTarget} unit="g"
+            icon="fitness_center" label="Protein" variant="neutral"
+            iconColor="text-orange-500" iconBg="bg-orange-100"
+            value={dailyProgress.proteinConsumed} unit="g"
           />
           <KpiCard
-            icon="local_fire_department" label="Calories" color="on-surface"
-            current={dailyProgress.caloriesConsumed} target={dailyProgress.caloriesTarget} unit=" kcal"
+            icon="local_fire_department" label="Calories" variant="neutral"
+            iconColor="text-gray-700" iconBg="bg-gray-200"
+            value={dailyProgress.caloriesConsumed} unit="kcal"
           />
         </section>
 
@@ -167,25 +171,22 @@ export default function DashboardPage() {
   );
 }
 
-function KpiCard({ icon, label, color, current, target, unit }: {
-  icon: string; label: string; color: string;
-  current: number; target: number; unit: string;
+function KpiCard({ icon, label, variant, iconColor, iconBg, value, unit }: {
+  icon: string; label: string; variant: "highlighted" | "neutral";
+  iconColor: string; iconBg: string; value: number; unit: string;
 }) {
-  const pct = target > 0 ? Math.min(100, Math.round((current / target) * 100)) : 0;
+  const isHighlighted = variant === "highlighted";
   return (
-    <div className="bg-surface-container-lowest p-5 rounded-lg border border-outline-variant/10">
-      <div className="flex justify-between items-start mb-4">
-        <div className={`w-10 h-10 rounded-full bg-${color}/10 flex items-center justify-center text-${color}`}>
-          <span className="material-symbols-outlined">{icon}</span>
+    <div className={`p-5 rounded-2xl shadow-sm ${isHighlighted ? "bg-blue-600 text-white border-2 border-blue-700" : "bg-white text-gray-800 border border-gray-100"}`}>
+      <div className="flex justify-between items-start mb-6">
+        <div className={`w-10 h-10 rounded-full ${iconBg} flex items-center justify-center`}>
+          <span className={`material-symbols-outlined text-xl ${isHighlighted ? "text-white" : iconColor}`}>{icon}</span>
         </div>
-        <span className={`text-xs font-bold text-${color} uppercase`}>{label}</span>
+        <span className={`text-xs font-bold uppercase tracking-wide ${isHighlighted ? "text-white" : "text-gray-500"}`}>{label}</span>
       </div>
-      <p className="text-2xl font-bold">
-        {current}<span className="text-sm font-medium text-on-surface-variant">/{target}{unit}</span>
+      <p className={`text-2xl font-bold text-center ${isHighlighted ? "text-white" : "text-gray-700"}`}>
+        {value} <span className="text-sm font-medium">{unit}</span>
       </p>
-      <div className="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
-        <div className={`bg-${color} h-full rounded-full transition-all duration-500`} style={{ width: `${pct}%` }} />
-      </div>
     </div>
   );
 }
