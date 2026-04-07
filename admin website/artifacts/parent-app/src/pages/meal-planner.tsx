@@ -301,7 +301,7 @@ function FoodCard({ food, isSelected, isExpanded, onTap, onLongPressStart, onLon
       <div className="p-6 flex items-center justify-between">
         <div>
           <h4 className="text-xl font-bold text-on-surface">{food.name}</h4>
-          {isExpanded && food.description && (
+          {(isExpanded || isSelected) && food.description && (
             <p className="text-sm text-on-surface-variant mt-2 leading-relaxed">
               {food.description}
             </p>
