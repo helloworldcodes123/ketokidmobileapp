@@ -255,11 +255,18 @@ router.get("/foods", async (req: Request, res: Response) => {
       kpi === "protein" ? foodsTable.protein :
       kpi === "calories" ? foodsTable.calories :
       foodsTable.carbs;
+    const categoryMap: Record<string, string> = {
+      carbs: "Carb",
+      fat: "Fat",
+      protein: "Protein",
+      calories: "Calories",
+    };
+    const category = categoryMap[kpi] || "Carb";
 
     const foods = await db
       .select()
       .from(foodsTable)
-      .where(eq(foodsTable.isActive, true))
+      .where(and(eq(foodsTable.isActive, true), eq(foodsTable.category, category)))
       .orderBy(asc(orderCol))
       .limit(50);
 
